@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест — Verbena English 🌿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="test-page">
+
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true">
+  <div class="blob-wrap bw1" data-parallax="0.10"><div class="blob"></div></div>
+  <div class="blob-wrap bw2" data-parallax="0.18"><div class="blob"></div></div>
+  <div class="blob-wrap bw3" data-parallax="0.06"><div class="blob"></div></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="topbar" id="topbar">
+  <a class="brand" href="index.html">🌿 <span>Verbena</span></a>
+  <div class="top-actions">
+    <button id="sound-toggle" class="top-btn" type="button" aria-pressed="true" title="Включить или выключить звук">
+      <span id="sound-icon">🔊</span> <span id="sound-label">Звук</span>
+    </button>
+    <a href="index.html" class="top-btn">← <span>На главную</span></a>
+  </div>
+</nav>
+
+<header class="test-hero">
+  <span class="hero-eyebrow" id="test-level">—</span>
+  <h1 id="test-title">Загрузка теста…</h1>
+  <p id="test-description">—</p>
+  <div class="test-meta">
+    <span id="test-questions-count">— вопросов</span>
+    <span>≈3 минуты</span>
+    <span>попытки без ограничений</span>
+  </div>
+</header>
+
+<main class="container test-container">
+  <div class="quiz-shell">
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Вопрос -->
+    <section id="question-card" class="quiz-card">
+      <div class="quiz-top">
+        <span class="quiz-count" id="question-number">Вопрос 1</span>
+        <span class="quiz-timer" id="quiz-timer">⏱ 00:00</span>
+        <span class="quiz-cat" id="quiz-level-chip">—</span>
+      </div>
+      <div id="progress-wrapper">
+        <div class="quiz-progress" id="progress-segments" aria-hidden="true"></div>
+        <div class="progress-meta"><span id="current-q">1</span> / <span id="total-q">10</span> · пройдено <span id="progress-percent">0%</span></div>
+      </div>
+      <h2 class="quiz-question" id="question-text">Загрузка вопроса…</h2>
+      <div class="quiz-options" id="options-list" role="group" aria-label="Варианты ответа"></div>
+      <div class="quiz-foot">
+        <button id="prev-btn" class="btn btn-ghost" type="button">← Назад</button>
+        <span class="quiz-keys">1–4 — ответ · Enter — далее</span>
+        <button id="next-btn" class="btn btn-primary" type="button">Далее →</button>
+      </div>
+    </section>
+
+    <!-- Результат -->
+    <section id="result-card" class="quiz-card hidden">
+      <div class="result-grid">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4E9B5F"/><stop offset=".55" stop-color="#C5E063"/><stop offset="1" stop-color="#F2B84B"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="90" cy="90" r="70"/>
+            <circle class="ring-fg" id="score-ring-fg" cx="90" cy="90" r="70" transform="rotate(-90 90 90)"/>
+          </svg>
+          <div class="ring-center"><b id="score-percent">0%</b><span>точность</span></div>
+        </div>
+        <div class="result-info" aria-live="polite">
+          <div class="result-emoji" id="result-icon">🎉</div>
+          <h2 id="result-title">Отличный результат!</h2>
+          <p id="result-message">Вы хорошо справились!</p>
+          <div class="result-stats">
+            <span><b id="score-value">0</b>/<b id="score-total">10</b> верных</span>
+            <span id="result-time">⏱ 00:00</span>
+            <span id="result-streak">серия ×0</span>
+          </div>
+          <div class="result-actions">
+            <button id="restart-btn" class="btn btn-primary" type="button">🔄 Пройти ещё раз</button>
+            <button id="copy-result-btn" class="btn btn-ghost" type="button">📋 Скопировать результат</button>
+            <a href="index.html" class="btn btn-ghost">← На главную</a>
+          </div>
+        </div>
+      </div>
+      <div class="result-review" id="result-details"></div>
+    </section>
+
+    <!-- Ошибка -->
+    <section id="error-card" class="quiz-card error-card hidden">
+      <div class="result-emoji">😕</div>
+      <h2>Тест не найден</h2>
+      <p id="error-message">Теста с таким идентификатором не существует.</p>
+      <a href="index.html" class="btn btn-primary">← Вернуться на главную</a>
+    </section>
+  </div>
+  <p class="quiz-kbd-hint">подсказка: клавиши 1–4 выбирают ответ, Enter двигает дальше, ← возвращает назад</p>
+</main>
+
+<footer>
+  <p><strong>Verbena English</strong> — английский, который расцветает 🌿</p>
+  <p>Результаты сохраняются только в этом браузере.</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="test.js"></script>
+</body>
+</html>

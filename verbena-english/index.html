@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verbena English 🌿 — английский для академии и службы</title>
+<meta name="description" content="Мультимодальные уроки английского: 7 видеоуроков с озвучкой, текст, аудио, словарь на 300+ слов, 50 правил грамматики, тренажёр карточек и тесты по 10 вопросов.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true">
+  <div class="blob-wrap bw1" data-parallax="0.12"><div class="blob"></div></div>
+  <div class="blob-wrap bw2" data-parallax="0.2"><div class="blob"></div></div>
+  <div class="blob-wrap bw3" data-parallax="0.08"><div class="blob"></div></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div id="page-progress" class="page-progress" aria-hidden="true"></div>
+
+<header id="topbar" class="topbar">
+  <a class="brand" href="#top">🌿 <span>Verbena</span></a>
+  <nav class="top-links" aria-label="Разделы">
+    <a href="#generator" data-spy="generator">Урок</a>
+    <a href="#trainer" data-spy="trainer">Тренажёр</a>
+    <a href="#progress" data-spy="progress">Прогресс</a>
+    <a href="#howto" data-spy="howto">Инструкция</a>
+  </nav>
+  <div class="top-actions">
+    <button id="btn-dict" class="top-btn" type="button" aria-label="Открыть словарь">📚 <span>Словарь</span></button>
+    <button id="btn-gpt" class="top-btn" type="button" aria-label="Открыть помощника по грамматике">🌿 <span>Помощник</span></button>
+    <div class="test-menu-wrapper">
+      <button id="test-menu-toggle" class="top-btn accent" type="button" aria-expanded="false" aria-haspopup="true">🧪 <span>Тесты</span><span class="test-menu-arrow">▾</span></button>
+      <div id="test-menu-dropdown" class="test-menu-dropdown" hidden>
+        <div class="test-menu-header"><strong>Выбери тест (по 10 вопросов)</strong><button id="test-menu-close" class="test-menu-close" type="button" aria-label="Закрыть">✕</button></div>
+        <div class="test-menu-section">
+          <h4>Уроки курса (Lessons I–VII)</h4>
+          <ul>
+            <li><a href="test.html?id=military_academy">🎖️ Lesson I — At the Military Academy <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=military_biography">📜 Lesson II — Biography of a Military Man <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=military_profession">⚔️ Lesson III — Profession of a Military Man <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=usa_geography">🗺️ Lesson IV — The USA: Geography &amp; Economy <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=politics">🏛️ Lesson V — Governmental Set-up <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=armed_forces">🛡️ Lesson VI — The Armed Forces <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=signal_corps">📡 Lesson VII — The Signal Corps <span class="badge">10 вопр.</span></a></li>
+          </ul>
+        </div>
+        <div class="test-menu-section">
+          <h4>Язык и база</h4>
+          <ul>
+            <li><a href="test.html?id=grammar">📏 Grammar Quiz <span class="badge">10 вопр.</span></a></li>
+            <li><a href="test.html?id=vocab">📚 Vocabulary Test <span class="badge">10 вопр.</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<header class="hero">
+  <span class="hero-float hf1" aria-hidden="true">🌿</span>
+  <span class="hero-float hf2" aria-hidden="true">🍋</span>
+  <span class="hero-float hf3" aria-hidden="true">🎖️</span>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">мультимодальные уроки · прямо в браузере</span>
+    <h1>Verbena <em>English</em></h1>
+    <p class="hero-sub">Английский со вкусом мяты и лайма: уроки с текстом, видео и аудио, живой словарь, тренажёр карточек и тесты, которые закрепляют знания.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#generator">✨ Создать урок</a>
+      <a class="btn btn-ghost" href="#trainer">🃏 Тренажёр слов</a>
+    </div>
+    <div class="project-info">
+      <h2>Как это работает</h2>
+      <p>Выбери тему и формат — платформа соберёт урок с текстом, лексикой, видео или аудио. Закрепи слова карточками, загляни в словарь, спроси помощника о грамматике и открой меню «Тесты» справа вверху.</p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="word-of-day reveal" aria-label="Слово дня">
+    <div class="word-of-day-label">🌟 Слово дня</div>
+    <div class="word-of-day-word" id="wod-word">—</div>
+    <div class="word-of-day-translation" id="wod-translation">—</div>
+    <span class="word-of-day-cat" id="wod-cat"></span>
+    <div class="wod-actions">
+      <button id="wod-fav" class="wod-btn" type="button" aria-label="Добавить в избранное" aria-pressed="false">☆</button>
+      <button id="wod-speak" class="wod-btn" type="button" aria-label="Произнести слово">🔊</button>
+    </div>
+  </section>
+
+
+  <section id="generator" class="reveal">
+    <h2>🍃 Конструктор урока</h2>
+    <p class="section-sub">Выбери тему курса и формат — платформа соберёт урок: текст, ключевые тезисы, интерактивный словарь, медиа и мини-проверку.</p>
+    <form id="ai-form">
+      <div class="form-row">
+        <div>
+          <label for="topic">Тема урока</label>
+          <select id="topic">
+            <option value="Lesson I At the Military Academy">🎖️ Lesson I — At the Military Academy</option>
+            <option value="Lesson II Biography of a Military Man">📜 Lesson II — Biography of a Military Man</option>
+            <option value="Lesson III Profession of a Military Man">⚔️ Lesson III — Profession of a Military Man</option>
+            <option value="Lesson IV The USA Geography, Economy">🗺️ Lesson IV — The USA: Geography &amp; Economy</option>
+            <option value="Lesson V Governmental Set-up">🏛️ Lesson V — Governmental Set-up of the USA</option>
+            <option value="Lesson VI The Armed Forces of the English-speaking Countries">🛡️ Lesson VI — The Armed Forces (US &amp; UK)</option>
+            <option value="Lesson VII The Signal Corps of the English-speaking Countries">📡 Lesson VII — The Signal Corps (Войска связи)</option>
+          </select>
+        </div>
+        <div>
+          <label for="content-type">Формат</label>
+          <select id="content-type">
+            <option value="video-audio">🎬 Видео + аудио</option>
+            <option value="text-photo">📸 Текст + фото</option>
+            <option value="audio-only">🔊 Только аудио</option>
+            <option value="description">📖 Только текст и разбор</option>
+          </select>
+        </div>
+      </div>
+      <div class="speech-controls" aria-label="Настройки озвучки">
+        <div class="speech-control-group">
+          <span class="speech-label">🎙️ Акцент озвучки:</span>
+          <div class="segmented speech-seg" id="voice-accent" role="group" aria-label="Выбор акцента">
+            <button type="button" class="active" data-lang="en-US" aria-pressed="true">🇺🇸 US</button>
+            <button type="button" data-lang="en-GB" aria-pressed="false">🇬🇧 UK</button>
+          </div>
+        </div>
+        <div class="speech-control-group">
+          <span class="speech-label">⏩ Скорость речи:</span>
+          <div class="segmented speech-seg" id="voice-rate" role="group" aria-label="Скорость речи">
+            <button type="button" data-rate="0.8" aria-pressed="false">0.8×</button>
+            <button type="button" class="active" data-rate="0.95" aria-pressed="true">1.0×</button>
+            <button type="button" data-rate="1.15" aria-pressed="false">1.15×</button>
+          </div>
+        </div>
+      </div>
+      <button id="generate-btn" type="submit">✨ Создать урок</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite">🌿 Выбери тему и формат — урок соберётся мгновенно.</p>
+    <div id="text-block" class="hidden">
+      <div class="material-head">
+        <h3>📖 Материал урока</h3>
+        <div class="actions">
+          <button id="copy-material-btn" class="btn btn-secondary" type="button">📋 Копировать текст</button>
+          <button id="export-json-btn" class="btn btn-secondary" type="button">💾 Скачать JSON</button>
+          <button id="speak-material-btn" class="btn btn-secondary" type="button">🔊 Озвучить урок</button>
+        </div>
+      </div>
+      <div id="text-output" class="text-output"></div>
+      <div id="media-output" class="hidden"></div>
+      <div id="lesson-extra" class="lesson-extra"></div>
+    </div>
+  </section>
+
+  <section id="trainer" class="reveal">
+    <h2>🃏 Тренажёр карточек</h2>
+    <p class="section-sub">Учи слова как флеш-карточки: переверни, проверь себя и отметь «Знаю» или «Повторить». Клавиши: <b>пробел</b> — переворот, <b>1</b> — повторить, <b>2</b> — знаю.</p>
+    <div class="fc-setup">
+      <div>
+        <label for="fc-source">Набор слов</label>
+        <select id="fc-source">
+          <option value="military">🎖️ Военное дело и связь</option>
+          <option value="politics">🏛️ Страноведение и США</option>
+          <option value="basics">🌱 Базовая лексика</option>
+          <option value="lesson">📖 Слова текущего урока</option>
+          <option value="all">📚 Все слова</option>
+          <option value="favs">⭐ Избранное</option>
+        </select>
+      </div>
+      <div>
+        <label id="fc-dir-label">Направление</label>
+        <div class="segmented" id="fc-dir" role="group" aria-labelledby="fc-dir-label">
+          <button type="button" class="active" data-dir="en-ru" aria-pressed="true">EN → RU</button>
+          <button type="button" data-dir="ru-en" aria-pressed="false">RU → EN</button>
+        </div>
+      </div>
+      <div>
+        <label for="fc-count">Карточек</label>
+        <select id="fc-count">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+      <div class="fc-setup-btn">
+        <button id="fc-restart" class="btn btn-primary" type="button">🔄 Новый раунд</button>
+      </div>
+    </div>
+    <div class="fc-progress-row">
+      <div class="fc-bar"><i id="fc-bar-fill"></i></div>
+      <span id="fc-progress-text">0 / 0</span>
+    </div>
+    <div id="fc-stage" class="fc-stage">
+      <div id="fc-card" class="fc-card" tabindex="0" role="button" aria-label="Перевернуть карточку">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <span class="fc-cat" id="fc-front-cat"></span>
+            <div class="fc-word" id="fc-front-word">—</div>
+            <button class="fc-speak" id="fc-speak-front" type="button" aria-label="Произнести">🔊</button>
+            <span class="fc-hint">нажми или пробел — переворот</span>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-cat" id="fc-back-small"></span>
+            <div class="fc-word" id="fc-back-word">—</div>
+            <button class="fc-speak" id="fc-speak-back" type="button" aria-label="Произнести">🔊</button>
+            <span class="fc-hint">1 — повторить · 2 — знаю</span>
+          </div>
+        </div>
+      </div>
+      <div id="fc-summary" class="fc-summary hidden">
+        <div class="fc-summary-icon" id="fc-summary-icon">🎉</div>
+        <h3 id="fc-summary-title">Раунд завершён!</h3>
+        <p id="fc-summary-text"></p>
+        <button id="fc-again-btn" class="btn btn-primary" type="button">🔁 Ещё раз</button>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button id="fc-repeat-btn" class="btn btn-ghost fc-repeat" type="button">↻ Повторить <kbd>1</kbd></button>
+      <button id="fc-know-btn" class="btn btn-primary fc-know" type="button">✓ Знаю <kbd>2</kbd></button>
+    </div>
+    <div class="fc-stats">
+      <span>🃏 Раундов: <b id="fc-stat-sessions">0</b></span>
+      <span>✅ Изучено с 1-й попытки: <b id="fc-stat-learned">0</b></span>
+      <span>👀 Просмотров: <b id="fc-stat-reviewed">0</b></span>
+    </div>
+  </section>
+
+  <section id="progress" class="reveal">
+    <h2>📈 Мой прогресс</h2>
+    <p class="section-sub">Результаты тестов, избранное и карточки. Данные хранятся только в этом браузере.</p>
+    <div id="progress-stats" class="progress-stats"></div>
+    <div class="progress-cols">
+      <div class="progress-panel">
+        <h3>🏆 Лучшие результаты по тестам</h3>
+        <div id="progress-bars"></div>
+      </div>
+      <div class="progress-panel">
+        <h3>🕘 Последние попытки</h3>
+        <ul id="progress-history" class="progress-history"></ul>
+        <button id="progress-clear" class="btn btn-ghost" type="button">🗑 Очистить историю тестов</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="instructions reveal">
+    <h2>🧭 Как пользоваться</h2>
+    <ol>
+      <li><strong>Выбери тему и формат</strong>Текст + фото, видео + аудио или только аудио — под настроение и задачу.</li>
+      <li><strong>Нажми «Создать урок»</strong>Материал соберётся мгновенно: описание, ключевые фразы и словарь темы.</li>
+      <li><strong>Слушай и повторяй</strong>Озвучка помогает поймать произношение и интонацию живых фраз.</li>
+      <li><strong>Закрепи слова карточками</strong>Отмечай трудные слова звёздочкой в словаре и тренируй избранное в тренажёре.</li>
+      <li><strong>Проверь себя</strong>Пройди тест по теме, спроси помощника о грамматике и следи за прогрессом.</li>
+    </ol>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>Verbena English</strong> — английский, который расцветает 🌿</p>
+  <p>Учебный прототип мультимодальной платформы · уроки, словарь, тренажёр и тесты работают прямо в браузере.</p>
+  <p class="foot-copy">© 2026 Verbena English</p>
+</footer>
+
+<!-- 📚 Словарь -->
+<div id="modal-dict" class="lc-modal hidden" role="dialog" aria-modal="true" aria-label="Словарь">
+  <div class="lc-modal-overlay" data-close></div>
+  <div class="lc-modal-box lc-dict-box">
+    <div class="lc-modal-head">
+      <h3>📚 Словарь Verbena</h3>
+      <button class="lc-close" type="button" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <div class="lc-modal-body">
+      <div class="dict-tabs" role="tablist">
+        <button class="dict-tab active" type="button" role="tab" aria-selected="true" data-tab="words">🔎 Слова</button>
+        <button class="dict-tab" type="button" role="tab" aria-selected="false" data-tab="favs">⭐ Избранное <b id="dict-fav-count">0</b></button>
+        <button class="dict-tab" type="button" role="tab" aria-selected="false" data-tab="verbs">🔁 Неправильные глаголы</button>
+      </div>
+
+      <div id="dict-panel-words" class="dict-panel" role="tabpanel">
+        <div class="dict-search-box">
+          <span class="dict-search-icon">🔎</span>
+          <input id="dict-word" class="dict-search-input" type="text" placeholder="Введите слово на английском или русском…" autocomplete="off">
+          <button id="dict-clear" class="dict-clear" type="button" aria-label="Очистить">✕</button>
+          <button id="dict-random" class="dict-random" type="button" aria-label="Случайное слово" title="Случайное слово">🎲</button>
+        </div>
+        <div class="dict-controls">
+          <div class="segmented dict-direction" role="group" aria-label="Направление поиска">
+            <button type="button" class="dict-dir-btn active" data-dir="en-ru" aria-pressed="true">EN → RU</button>
+            <button type="button" class="dict-dir-btn" data-dir="ru-en" aria-pressed="false">RU → EN</button>
+          </div>
+          <span class="dict-count-pill">📦 <b id="dict-count">0</b> слов · ⚡ мгновенно</span>
+        </div>
+        <div id="dict-cats" class="dict-cats" aria-label="Категории"></div>
+        <div id="dict-meta" class="dict-meta"></div>
+        <div id="dict-list" class="dict-list"></div>
+      </div>
+
+      <div id="dict-panel-favs" class="dict-panel hidden" role="tabpanel">
+        <p class="lc-note">Отмечай слова звёздочкой в поиске — они появятся здесь и в тренажёре карточек.</p>
+        <div id="dict-fav-list" class="dict-list"></div>
+        <div class="lc-actions">
+          <button id="dict-train-favs" class="btn btn-primary" type="button">🃏 Тренировать избранные</button>
+        </div>
+      </div>
+
+      <div id="dict-panel-verbs" class="dict-panel hidden" role="tabpanel">
+        <div class="dict-search-box">
+          <span class="dict-search-icon">🔁</span>
+          <input id="verb-search" class="dict-search-input" type="text" placeholder="Поиск: go, went, идти…" autocomplete="off">
+        </div>
+        <div id="verb-meta" class="dict-meta"></div>
+        <div class="verb-table-wrap">
+          <table class="verb-table">
+            <thead><tr><th>V1</th><th>V2 (Past)</th><th>V3 (Participle)</th><th>Перевод</th><th>🔊</th></tr></thead>
+            <tbody id="verb-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🌿 Помощник по грамматике -->
+<div id="modal-gpt" class="lc-modal hidden" role="dialog" aria-modal="true" aria-label="Грамматический помощник">
+  <div class="lc-modal-overlay" data-close></div>
+  <div class="lc-modal-box">
+    <div class="lc-modal-head">
+      <h3>🌿 Грамматический помощник</h3>
+      <button class="lc-close" type="button" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <div class="lc-modal-body">
+      <p class="lc-note">Отвечаю только по грамматике: <b id="gr-count">50</b> правил — времена, артикли, предлоги, модальные глаголы и другие темы. Выбери правило из каталога или спроси своими словами.</p>
+      <div id="gr-cats" class="gr-cats" aria-label="Разделы грамматики"></div>
+      <div id="gr-list" class="gr-list" aria-label="Правила"></div>
+      <div id="gpt-chat" class="lc-gpt-chat" aria-live="polite">
+        <div class="lc-gpt-msg assistant">Привет! Я мятный помощник по грамматике 🌿 Спроси, например: «что такое Present Perfect?», «артикли» или «разница между Past Simple и Present Perfect». Или выбери правило кнопками выше.</div>
+      </div>
+      <div class="lc-actions">
+        <input id="gpt-input" type="text" placeholder="Например: чем отличается Present Perfect от Past Simple?" autocomplete="off">
+        <button id="gpt-send" class="btn btn-primary" type="button">Отправить</button>
+        <button id="gpt-clear" class="btn btn-secondary" type="button">Очистить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
